@@ -46,16 +46,20 @@ export function descartarToken() {
 // falta aceptar algo, falla y la persona decide cuándo conectarse.
 export function renovarToken() {
   if (!email) return Promise.reject(new ErrorOAuth("sin_cuenta"));
-  return pedir({ prompt: "none", login_hint: email }, 15_000);
+  return pedir({ prompt: "none", login_hint: email, scope: SCOPE_PLANILLA }, 15_000);
 }
 
 // Con un clic: Google muestra pantallas solo si hacen falta. Hay que llamarla directamente
 // desde el clic, sin esperar nada antes, para que el navegador no bloquee la ventana.
+//
+// Si ya se conoce la cuenta, pide solo la planilla. Pedir también el email hace que Google
+// lo trate como dos permisos, y la primera vuelta puede volver sin el de la planilla.
 export async function pedirToken({ elegirCuenta = false } = {}) {
-  const nuevo = await pedir(
-    elegirCuenta ? { prompt: "select_account" } : { prompt: "", login_hint: email || undefined },
-    5 * 60_000
-  );
+  const opciones =
+    elegirCuenta ? { prompt: "select_account", scope: OAUTH_SCOPES }
+    : email ? { prompt: "", scope: SCOPE_PLANILLA, login_hint: email }
+    : { prompt: "", scope: OAUTH_SCOPES };
+  const nuevo = await pedir(opciones, 5 * 60_000);
   await recordarCuenta(nuevo);
   return nuevo;
 }
@@ -91,9 +95,11 @@ function terminarPedido(error, accessToken) {
 function alResponder(respuesta) {
   if (respuesta.error) return terminarPedido(new ErrorOAuth(respuesta.error));
 
-  // Google deja aceptar sin tildar el permiso de la planilla: ese token no sirve
+  // Google puede devolver un token sin el permiso de la planilla: no sirve para leerla, pero
+  // sí para saber qué cuenta es, y así el próximo intento pide solo lo que falta
   if (!window.google.accounts.oauth2.hasGrantedAllScopes(respuesta, SCOPE_PLANILLA)) {
-    return terminarPedido(new ErrorOAuth("falta_permiso"));
+    recordarCuenta(respuesta.access_token).then(() => terminarPedido(new ErrorOAuth("falta_permiso")));
+    return;
   }
 
   token = {

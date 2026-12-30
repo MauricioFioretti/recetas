@@ -47,7 +47,7 @@ function explicar(error, guardando = false) {
     case "access_denied":
       return "No se completó la conexión con Google. Podés probar de nuevo cuando quieras.";
     case "falta_permiso":
-      return "Faltó marcar el permiso de Hojas de cálculo. Volvé a conectar y tildá esa casilla.";
+      return "Google reconoció tu cuenta, pero falta el permiso para la planilla. Tocá «Conectar» otra vez y aceptalo; si aparece una casilla, marcala.";
     case "google_no_disponible":
       return "No se pudo cargar el login de Google. Revisá la conexión, o si lo está frenando un bloqueador de anuncios.";
     case "sin_respuesta":
