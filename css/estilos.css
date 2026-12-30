@@ -1,5 +1,7 @@
 /* ======= BASE ======= */
 :root {
+  color-scheme: dark;
+
   --yt-bg: #0f0f0f;
   --yt-surface: #212121;
   --yt-surface-2: #181818;
@@ -7,50 +9,41 @@
   --yt-text: #fff;
   --yt-text-muted: #aaaaaa;
   --yt-accent: #3ea6ff;
-  --yt-btn: #272727;
-  --yt-btn-hover: #3f3f3f;
-  --yt-danger: #cc0000;
+  --yt-accent-hover: #67b8ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
-  padding: clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  min-height: 100vh;
   background: var(--yt-bg);
   color: var(--yt-text);
   font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* “App container” (sin tocar HTML/JS) */
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
 header,
 main {
-  width: 100%;
-  max-width: 980px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 1200px) {
-  header,
-  main {
-    max-width: 1100px;
-  }
-}
-
-/* Card superior (header) como Comidas */
-header {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 18px;
-  padding: 1rem 1rem 0.95rem 1rem;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
-  margin-bottom: 1rem;
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 main {
@@ -59,24 +52,53 @@ main {
   gap: 1rem;
 }
 
-/* ======= Autor ======= */
-.autor-receta {
-  font-size: 0.85rem;
-  color: #bbbbbb;
-  margin-top: -0.3rem;
-  margin-bottom: 0.6rem;
-  opacity: 0.8;
+:focus-visible {
+  outline: 2px solid var(--yt-accent);
+  outline-offset: 2px;
 }
 
-/* ======= HEADER / TÍTULO ======= */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha de los desplegables */
+summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px;
+  border: solid var(--yt-text-muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .15s ease;
+}
+
+details[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* ======= HEADER ======= */
+header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+  margin-bottom: 1rem;
+}
+
 .titulo {
   position: relative;
-  margin: 0;
   padding-left: 14px; /* espacio para la barra vertical */
   display: flex;
   flex-direction: column;
-  gap: .75rem;
-  align-items: flex-start;
+  gap: .6rem;
 }
 
 .titulo::before {
@@ -92,238 +114,23 @@ main {
 }
 
 .titulo h1 {
-  margin: 0;
   font-family: "Bebas Neue", system-ui, sans-serif;
-  color: #fff;
-  text-transform: uppercase;
-
-  font-size: clamp(1.55rem, 6.5vw, 2.25rem);
-  letter-spacing: clamp(0.08em, 1.2vw, 0.16em);
+  font-weight: 500;
+  font-size: 2.25rem;
+  letter-spacing: 0.14em;
   line-height: 1.03;
-
-  word-break: normal;
-  overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
 
-/* ======= SECCIÓN AGREGAR RECETA ======= */
-.agregarReceta {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 18px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-  margin: 0;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
-}
-
-.agregarReceta label {
-  color: var(--yt-text);
-  font-size: 0.95rem;
-}
-
-.agregarReceta input,
-.agregarReceta textarea {
-  background: #0f0f0f;
-  border: 1px solid #3d3d3d;
-  border-radius: 6px;
-  padding: 6px 8px;
-  color: #fff;
-  font-size: 0.95rem;
-}
-
-.agregarReceta textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-/* ======= BOTONES ======= */
-button {
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.06);
-  color: var(--yt-text);
-  border-radius: 12px;
-  padding: 10px 12px;
-  cursor: pointer;
-  font-size: .92rem;
-  transition: transform .08s ease, background .15s ease, border-color .15s ease;
-}
-
-button:hover {
-  background: rgba(255,255,255,0.10);
-  border-color: rgba(255,255,255,0.14);
-}
-
-button:active {
-  transform: translateY(1px);
-}
-
-/* Botón principal (agregar receta) */
-.agregarReceta button {
-  align-self: flex-start;
-  background: #3ea6ff;
-  color: #000;
-  border: none;
-}
-.agregarReceta button:hover {
-  background: #67b8ff;
-}
-
-/* Botón eliminar receta */
-.btn-eliminar-receta {
-  margin-top: 0.6rem;
-  background: var(--yt-danger);
-  border: none;
-}
-.btn-eliminar-receta:hover {
-  background: #ff3b3b;
-}
-
-/* ======= MURAL DE RECETAS ======= */
-.mural-recetas {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-/* Bloque / card de cada receta */
-.receta-card {
-  padding: 1rem 1.2rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.04);
-}
-
-/* Alternar colores para distinguir recetas */
-.receta-oscura {
-  background: var(--yt-surface-2);
-}
-.receta-clara {
-  background: var(--yt-surface);
-}
-
-.receta-card h2 {
-  margin: 0 0 0.6rem 0;
-  font-family: "Montserrat", system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  font-size: 1.1rem;
-  color: #3a7bbf !important; /* azul oscuro elegante */
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.receta-card h2::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #2e5e8f !important; /* azul aún más oscuro */
-  box-shadow: 0 0 6px rgba(46, 94, 143, 0.6) !important; /* brillo leve */
-}
-
-/* Efecto sutil al pasar el mouse */
-.receta-card:hover h2 {
-  color: #5da6e6 !important; /* azul un poco más luminoso */
-  transform: translateX(2px);
-} 
-
-.receta-card ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.receta-card li {
-  margin-bottom: 0.15rem;
-  font-size: 0.95rem;
-  color: var(--yt-text);
-} 
-
-.prep-titulo {
-  margin-top: 0.9rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #dddddd;
-}
-
-.prep-lista {
-  margin: 0.3rem 0 0.2rem 1.2rem;
-  padding-left: 1rem;
-}
-
-.prep-lista li {
-  margin-bottom: 0.15rem;
-  font-size: 0.9rem;
-  color: #e0e0e0;
-}
-
-.mural-recetas .receta-card .btn-copiar-receta {
-  margin-top: 0.8rem;
-  background: #2ecc71 !important;  /* Verde lindo */
-  color: #000;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.15s ease, transform 0.1s ease;
-}
-
-.mural-recetas .receta-card .btn-copiar-receta:hover {
-  background: #58d68d !important;  /* Verde más claro */
-}
-
-.mural-recetas .receta-card .btn-copiar-receta:active {
-  background: #28b463 !important;  /* Verde oscuro */
-  transform: scale(0.96);
-}
-
-
-/* ====== RESPONSIVO ====== */
-@media (max-width: 600px) {
-  body {
-    padding: 1rem;
-  }
-
-  /* ===== Ajuste estético header (mobile) ===== */
-  header {
-    padding: 1rem 1rem 0.9rem 1rem;
-  }
-
-  .titulo {
-    gap: 0.6rem;
-  }
-
-  /* TÍTULO más protagonista (solo mobile) */
-  .titulo h1 {
-    font-size: clamp(2.05rem, 9vw, 2.65rem);
-    letter-spacing: clamp(0.10em, 1.4vw, 0.18em);
-    line-height: 1.02;
-  }
-
-  header .header-actions .btn-connect {
-    padding: 8px 12px !important;
-    font-size: 0.92rem !important;
-    min-height: 38px !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-  }
-}
-
-/* ======= HEADER: ESTADO + ACCIONES (OAuth) ======= */
 .header-row-2 {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: .65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
 }
 
 /* pill estado */
 .sync-pill {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -333,8 +140,6 @@ button:active {
   border: 1px solid rgba(255, 255, 255, 0.10);
   background: rgba(0, 0, 0, 0.18);
   color: var(--yt-text-muted);
-  user-select: none;
-  backdrop-filter: blur(6px);
 }
 
 .sync-dot {
@@ -366,62 +171,332 @@ button:active {
 .sync-pill.offline .sync-dot { background: #d29922; }
 
 @keyframes pulse {
-  0% { transform: scale(1); opacity: .6; }
+  0%, 100% { transform: scale(1); opacity: .6; }
   50% { transform: scale(1.25); opacity: 1; }
-  100% { transform: scale(1); opacity: .6; }
 }
 
-/* acciones (botones) */
-.header-actions {
-  display: grid;
-  grid-template-columns: 1fr auto; /* Conectar grande + refresh chico */
-  gap: .6rem;
-  width: 100%;
-  align-items: center;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.btn-connect {
-  width: 100%;
-  background: linear-gradient(180deg, var(--yt-accent), rgba(62, 166, 255, 0.82));
-  color: #041018;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 14px;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 600; /* <-- esto es lo que te engrosa la letra como en Notas */
+.cuenta {
+  font-size: .82rem;
+  color: var(--yt-text-muted);
+  overflow-wrap: anywhere;
 }
 
-.btn-connect:hover {
-  background: linear-gradient(180deg, #67b8ff, rgba(103, 184, 255, 0.90));
-}
-
-.btn-refresh {
-  width: 46px;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 12px;
+/* ======= BOTONES ======= */
+button {
+  font: inherit;
+  font-size: .92rem;
+  border: 1px solid rgba(255, 255, 255, 0.10);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--yt-text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 44px; /* cómodo para el dedo */
+  cursor: pointer;
+  transition: transform .08s ease, background .15s ease;
 }
-.btn-refresh:hover { background: rgba(255, 255, 255, 0.10); }
 
-/* Desktop/tablet: pill + botones en una fila */
-@media (min-width: 640px) {
-  .header-row-2 {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: .75rem;
+button:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+
+/* Botones principales: conectar y agregar receta */
+.btn-connect,
+.agregarReceta form button {
+  background: var(--yt-accent);
+  border-color: transparent;
+  color: #041018;
+  font-weight: 600;
+}
+
+.btn-connect:hover,
+.agregarReceta form button:hover {
+  background: var(--yt-accent-hover);
+}
+
+/* Si está todo al día, "Actualizar" no necesita llamar la atención */
+.sync-pill.ok + .btn-connect {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.10);
+  color: var(--yt-text);
+}
+
+.sync-pill.ok + .btn-connect:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.btn-enlace {
+  min-height: 0;
+  padding: .2rem .3rem;
+  border: 0;
+  background: none;
+  color: var(--yt-accent);
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.btn-enlace:hover {
+  background: none;
+  color: var(--yt-accent-hover);
+}
+
+/* ======= AVISOS ======= */
+.aviso {
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d5d5d5;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.aviso.error {
+  border-color: rgba(210, 153, 34, .45);
+  color: #ffe9c2;
+}
+
+.aviso.ok {
+  border-color: rgba(46, 160, 67, .40);
+  color: #c8facc;
+}
+
+/* ======= CAMPOS ======= */
+input,
+textarea {
+  width: 100%;
+  font: inherit; /* 16px: con menos, el iPhone hace zoom al tocar el campo */
+  background: var(--yt-bg);
+  border: 1px solid var(--yt-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--yt-text);
+}
+
+::placeholder {
+  color: #8a8a8a;
+  opacity: 1;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.busqueda input {
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: var(--yt-surface-2);
+}
+
+.cantidad {
+  margin: 0 0 -.4rem .3rem;
+  font-size: .85rem;
+  color: var(--yt-text-muted);
+}
+
+/* ======= AGREGAR RECETA ======= */
+.agregarReceta {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+
+.agregarReceta > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 1rem;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+.agregarReceta > summary::before {
+  content: "+";
+  margin-right: .6rem;
+  color: var(--yt-accent);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.agregarReceta > summary::after {
+  margin-left: auto;
+}
+
+.agregarReceta form {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: .2rem 1rem 1rem;
+}
+
+.agregarReceta label {
+  font-size: 0.95rem;
+}
+
+.agregarReceta label:not(:first-child) {
+  margin-top: .6rem;
+}
+
+.agregarReceta .aviso,
+.agregarReceta form button {
+  margin-top: .6rem;
+}
+
+.agregarReceta form button {
+  align-self: flex-start;
+}
+
+/* ======= MURAL DE RECETAS ======= */
+.mural-recetas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.receta-card {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--yt-surface-2);
+}
+
+/* Alternar colores para distinguir recetas (contando solo las que se ven al buscar) */
+.receta-card:nth-child(even of :not([hidden])) {
+  background: var(--yt-surface);
+}
+
+.receta-card > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: .75rem;
+  padding: .8rem 1.2rem;
+  border-radius: 12px;
+}
+
+.receta-card > summary::after {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.receta-card > :not(summary) {
+  margin-left: 1.2rem;
+  margin-right: 1.2rem;
+}
+
+.receta-card h2 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: #3a7bbf; /* azul oscuro elegante */
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.receta-card h2::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #2e5e8f; /* azul aún más oscuro */
+  box-shadow: 0 0 6px rgba(46, 94, 143, 0.6); /* brillo leve */
+  transform: translateY(-2px);
+}
+
+/* Efecto sutil al pasar el mouse */
+.receta-card:hover h2 {
+  color: #5da6e6; /* azul un poco más luminoso */
+  transform: translateX(2px);
+}
+
+.autor-receta {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.receta-card ul,
+.receta-card ol {
+  padding-left: 1.3rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.receta-card li {
+  margin-bottom: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.receta-card .prep-titulo {
+  margin-top: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #dddddd;
+}
+
+.prep-lista li {
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+.receta-card .btn-copiar-receta {
+  margin-top: 0.8rem;
+  margin-bottom: 1rem;
+  background: #2ecc71; /* Verde lindo */
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-height: 40px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.receta-card .btn-copiar-receta:hover {
+  background: #58d68d; /* Verde más claro */
+}
+
+.receta-card .btn-copiar-receta:active {
+  background: #28b463; /* Verde oscuro */
+  transform: scale(0.96);
+}
+
+/* ====== CELULAR ====== */
+@media (max-width: 600px) {
+  .titulo h1 {
+    font-size: clamp(2.05rem, 9vw, 2.65rem);
   }
 
-  .header-actions {
-    justify-self: end;
-    width: auto;
-    grid-template-columns: auto auto;
+  .receta-card > summary {
+    padding: .75rem 1rem;
   }
 
-  .btn-connect {
-    width: auto;
-    padding: 10px 16px;
+  .receta-card > :not(summary) {
+    margin-left: 1rem;
+    margin-right: 1rem;
   }
 }
